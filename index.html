@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AstroLive SKY</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --space:#03030a;
+    --space2:#070713;
+    --purple:#9b7cff;
+    --violet:#c084fc;
+    --blue:#63b3ff;
+    --cyan:#65e6ff;
+    --white:#f8f7ff;
+    --muted:#9794a9;
+    --glass:rgba(255,255,255,.055);
+    --border:rgba(255,255,255,.1);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020208;
+    color:var(--white);
+    font-family:Inter,sans-serif;
+    overflow-x:hidden;
+}
+
+/* =====================================================
+   SPACE BACKGROUND
+===================================================== */
+
+.space{
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    overflow:hidden;
+    background:
+        radial-gradient(
+            circle at 70% 20%,
+            rgba(105,72,190,.20),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 15% 75%,
+            rgba(40,100,190,.13),
+            transparent 28%
+        ),
+        linear-gradient(
+            180deg,
+            #020208 0%,
+            #050410 50%,
+            #020208 100%
+        );
+}
+
+.nebula{
+    position:absolute;
+    width:900px;
+    height:500px;
+    filter:blur(80px);
+    opacity:.18;
+    border-radius:50%;
+    background:
+        radial-gradient(
+            ellipse,
+            #7549d8,
+            #315db7 35%,
+            transparent 70%
+        );
+    animation:nebulaMove 22s ease-in-out infinite alternate;
+}
+
+.nebula.one{
+    left:-300px;
+    top:20%;
+}
+
+.nebula.two{
+    right:-300px;
+    bottom:5%;
+    transform:rotate(30deg);
+    animation-delay:-8s;
+}
+
+@keyframes nebulaMove{
+    from{
+        transform:translate(0,0) scale(1);
+    }
+    to{
+        transform:translate(100px,-60px) scale(1.15);
+    }
+}
+
+.stars,
+.stars2{
+    position:absolute;
+    inset:0;
+    background-repeat:repeat;
+}
+
+.stars{
+    opacity:.75;
+    background-image:
+        radial-gradient(circle,white 1px,transparent 1.5px);
+    background-size:97px 103px;
+    animation:starDrift 70s linear infinite;
+}
+
+.stars2{
+    opacity:.35;
+    background-image:
+        radial-gradient(circle,#bba8ff 1px,transparent 1.5px);
+    background-size:173px 151px;
+    animation:starDrift 110s linear infinite reverse;
+}
+
+@keyframes starDrift{
+    to{
+        transform:translate(-100px,100px);
+    }
+}
+
+/* Shooting stars */
+
+.shooting-star{
+    position:absolute;
+    width:140px;
+    height:2px;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.9)
+    );
+    transform:rotate(-35deg);
+    opacity:0;
+    animation:shoot 9s linear infinite;
+}
+
+.shooting-star:nth-child(1){
+    top:18%;
+    left:70%;
+    animation-delay:1s;
+}
+
+.shooting-star:nth-child(2){
+    top:35%;
+    left:25%;
+    animation-delay:5s;
+}
+
+.shooting-star:nth-child(3){
+    top:65%;
+    left:80%;
+    animation-delay:8s;
+}
+
+@keyframes shoot{
+    0%,80%{
+        opacity:0;
+        transform:translate(0,0) rotate(-35deg);
+    }
+
+    82%{
+        opacity:1;
+    }
+
+    92%{
+        opacity:0;
+        transform:translate(-350px,220px) rotate(-35deg);
+    }
+
+    100%{
+        opacity:0;
+    }
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.nav{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5vw;
+    z-index:100;
+    border-bottom:1px solid rgba(255,255,255,.07);
+    background:rgba(3,3,10,.55);
+    backdrop-filter:blur(18px);
+}
+
+.logo{
+    font-family:"Space Grotesk";
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:-.5px;
+}
+
+.logo span{
+    color:var(--purple);
+}
+
+.nav-center{
+    display:flex;
+    gap:8px;
+}
+
+.nav-item{
+    border:0;
+    background:transparent;
+    color:#858295;
+    padding:9px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.nav-item:hover,
+.nav-item.active{
+    color:white;
+    background:rgba(155,124,255,.12);
+}
+
+.location{
+    border:1px solid var(--border);
+    background:var(--glass);
+    color:white;
+    padding:10px 15px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+/* =====================================================
+   APP
+===================================================== */
+
+.app{
+    width:min(1250px,92%);
+    margin:auto;
+    padding-top:110px;
+    padding-bottom:100px;
+}
+
+.screen{
+    display:none;
+    min-height:calc(100vh - 150px);
+    animation:pageIn .7s ease;
+}
+
+.screen.active{
+    display:block;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:scale(.97) translateY(20px);
+        filter:blur(8px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+        filter:blur(0);
+    }
+}
+
+/* =====================================================
+   LANDING
+===================================================== */
+
+.landing{
+    min-height:calc(100vh - 150px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+}
+
+.earth-glow{
+    position:absolute;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    background:
+        radial-gradient(
+            circle,
+            rgba(99,179,255,.12),
+            transparent 62%
+        );
+    animation:pulse 6s ease-in-out infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.12);
+        opacity:.65;
+    }
+}
+
+.landing-content{
+    position:relative;
+    z-index:2;
+}
+
+.eyebrow{
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    border:1px solid rgba(155,124,255,.25);
+    background:rgba(155,124,255,.08);
+    color:#cfc3ff;
+    padding:8px 14px;
+    border-radius:100px;
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+.landing h1{
+    font-family:"Space Grotesk";
+    font-size:clamp(60px,10vw,125px);
+    line-height:.86;
+    letter-spacing:-7px;
+}
+
+.gradient{
+    background:linear-gradient(
+        100deg,
+        #fff,
+        #a99aff,
+        #65d9ff
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.landing p{
+    max-width:620px;
+    margin:30px auto;
+    color:var(--muted);
+    font-size:18px;
+    line-height:1.7;
+}
+
+.enter{
+    border:0;
+    color:white;
+    padding:17px 28px;
+    border-radius:14px;
+    background:linear-gradient(
+        135deg,
+        #8265ff,
+        #b67cff
+    );
+    box-shadow:
+        0 0 50px rgba(155,124,255,.25);
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.enter:hover{
+    transform:translateY(-4px);
+    box-shadow:
+        0 0 70px rgba(155,124,255,.45);
+}
+
+/* =====================================================
+   HEADINGS
+===================================================== */
+
+.section-head{
+    margin-bottom:30px;
+}
+
+.section-head h2{
+    font-family:"Space Grotesk";
+    font-size:38px;
+    letter-spacing:-1px;
+}
+
+.section-head p{
+    color:var(--muted);
+    margin-top:7px;
+}
+
+/* =====================================================
+   SKY HERO
+===================================================== */
+
+.sky-layout{
+    display:grid;
+    grid-template-columns:1.45fr .7fr;
+    gap:22px;
+}
+
+.sky-window{
+    min-height:580px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(57,76,145,.16),
+            transparent 50%
+        ),
+        rgba(255,255,255,.025);
+    box-shadow:
+        inset 0 0 100px rgba(88,70,170,.06);
+}
+
+.sky-title{
+    position:absolute;
+    top:25px;
+    left:28px;
+    z-index:5;
+}
+
+.sky-title span{
+    color:var(--muted);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.sky-title h3{
+    font-size:26px;
+    margin-top:5px;
+}
+
+.sky-scene{
+    position:absolute;
+    inset:0;
+    transition:transform .2s ease-out;
+}
+
+/* horizon */
+
+.horizon{
+    position:absolute;
+    bottom:-200px;
+    left:-10%;
+    width:120%;
+    height:330px;
+    border-radius:50% 50% 0 0;
+    background:
+        radial-gradient(
+            ellipse at center top,
+            rgba(40,110,180,.25),
+            rgba(5,5,15,.95) 55%
+        );
+    border-top:1px solid rgba(90,170,255,.2);
+}
+
+/* Moon */
+
+.moon{
+    position:absolute;
+    width:145px;
+    height:145px;
+    border-radius:50%;
+    right:27%;
+    top:32%;
+    background:
+        radial-gradient(
+            circle at 35% 35%,
+            #fff,
+            #d6d5e1 48%,
+            #9898aa 100%
+        );
+    box-shadow:
+        0 0 35px rgba(255,255,255,.18),
+        0 0 100px rgba(160,160,255,.12);
+    animation:moonFloat 7s ease-in-out infinite;
+    cursor:pointer;
+}
+
+.moon:after{
+    content:"";
+    position:absolute;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:rgba(80,80,100,.16);
+    left:30px;
+    top:38px;
+    box-shadow:
+        48px 20px 0 9px rgba(80,80,100,.11),
+        25px 70px 0 5px rgba(80,80,100,.12),
+        75px 65px 0 11px rgba(80,80,100,.08);
+}
+
+@keyframes moonFloat{
+    50%{
+        transform:translateY(-9px);
+    }
+}
+
+/* Planet */
+
+.planet{
+    position:absolute;
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    left:27%;
+    top:28%;
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ffd2a8,
+            #b87342 60%,
+            #542d2b
+        );
+    box-shadow:
+        0 0 30px rgba(255,160,100,.12);
+    animation:planetFloat 8s ease-in-out infinite;
+    cursor:pointer;
+}
+
+@keyframes planetFloat{
+    50%{
+        transform:translate(15px,-10px);
+    }
+}
+
+.planet-ring{
+    position:absolute;
+    width:120px;
+    height:25px;
+    border:5px solid rgba(210,180,255,.6);
+    border-radius:50%;
+    top:24px;
+    left:-23px;
+    transform:rotate(-15deg);
+}
+
+/* Venus */
+
+.venus{
+    position:absolute;
+    width:28px;
+    height:28px;
+    left:56%;
+    top:22%;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 30% 30%,#fff5d5,#e8b66e,#9a5d4d);
+    box-shadow:0 0 30px rgba(255,205,130,.4);
+    cursor:pointer;
+}
+
+/* Stars in scene */
+
+.scene-star{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 9px white;
+    animation:twinkle 2.5s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+    50%{
+        opacity:.2;
+        transform:scale(.5);
+    }
+}
+
+/* =====================================================
+   EVENT PANEL
+===================================================== */
+
+.event-panel{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.glass{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:25px;
+    backdrop-filter:blur(20px);
+}
+
+.event-highlight{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+}
+
+.event-highlight:before{
+    content:"☄";
+    position:absolute;
+    right:-15px;
+    top:-45px;
+    font-size:170px;
+    opacity:.035;
+}
+
+.event-type{
+    color:#bcaeff;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.event-highlight h3{
+    font-family:"Space Grotesk";
+    font-size:29px;
+    margin:14px 0;
+}
+
+.event-highlight p{
+    color:var(--muted);
+    line-height:1.6;
+    font-size:14px;
+}
+
+.meta{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.meta div{
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:13px;
+}
+
+.meta small{
+    display:block;
+    color:#777386;
+    margin-bottom:4px;
+}
+
+.meta strong{
+    font-size:13px;
+}
+
+.action{
+    width:100%;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.05);
+    color:white;
+    padding:13px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.action:hover{
+    background:rgba(155,124,255,.14);
+    border-color:rgba(155,124,255,.4);
+}
+
+.action.primary{
+    border:0;
+    background:linear-gradient(
+        135deg,
+        #8062ff,
+        #b977ff
+    );
+}
+
+/* =====================================================
+   EVENT CARDS
+===================================================== */
+
+.events-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+    margin-top:25px;
+}
+
+.event-card{
+    min-height:210px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.event-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(155,124,255,.35);
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.3);
+}
+
+.event-icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.event-card h3{
+    font-size:20px;
+    margin-bottom:7px;
+}
+
+.event-card p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.5;
+}
+
+.date-pill{
+    display:inline-block;
+    margin-top:17px;
+    padding:6px 9px;
+    border-radius:8px;
+    background:rgba(155,124,255,.1);
+    color:#b9adff;
+    font-size:11px;
+}
+
+/* =====================================================
+   SKYWATCH
+===================================================== */
+
+.watch{
+    display:grid;
+    grid-template-columns:1fr .8fr;
+    gap:20px;
+}
+
+.watch-main{
+    min-height:450px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+    align-items:center;
+    position:relative;
+}
+
+.live{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:#ff8d9d;
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.live-dot{
+    width:7px;
+    height:7px;
+    background:#ff5d75;
+    border-radius:50%;
+    box-shadow:0 0 12px #ff5d75;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:.25;
+    }
+}
+
+.watch-main h2{
+    font-family:"Space Grotesk";
+    font-size:45px;
+    margin:20px 0 10px;
+}
+
+.countdown{
+    font-size:55px;
+    font-weight:700;
+    letter-spacing:3px;
+    margin:15px;
+}
+
+.avatars{
+    display:flex;
+    margin:25px 0;
+}
+
+.watch-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    margin-left:-7px;
+    border:3px solid #08070f;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#8d6cff,#5edcff);
+    font-size:13px;
+}
+
+.chat{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.chat-message{
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--border);
+    padding:13px;
+    border-radius:13px;
+    font-size:13px;
+}
+
+.chat-message span{
+    display:block;
+    color:#777386;
+    font-size:10px;
+    margin-bottom:4px;
+}
+
+/* =====================================================
+   EXPLORE
+===================================================== */
+
+.explore-grid{
+    display:grid;
+    grid-template-columns:1fr .8fr;
+    gap:20px;
+}
+
+.constellation{
+    min-height:550px;
+    position:relative;
+    overflow:hidden;
+}
+
+.constellation svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+
+.constellation-dot{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 15px white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.constellation-dot:hover{
+    transform:scale(2);
+    box-shadow:0 0 35px #a98cff;
+}
+
+.info-box h3{
+    font-family:"Space Grotesk";
+    font-size:28px;
+    margin:15px 0;
+}
+
+.info-box p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(14px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:500;
+}
+
+.modal.show{
+    display:flex;
+    animation:modalIn .3s ease;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.modal-box{
+    width:min(520px,100%);
+    background:
+        radial-gradient(
+            circle at 80% 0%,
+            rgba(155,124,255,.15),
+            transparent 40%
+        ),
+        #0b0915;
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:30px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:17px;
+    background:none;
+    border:0;
+    color:#aaa;
+    font-size:25px;
+    cursor:pointer;
+}
+
+.modal-box h2{
+    font-family:"Space Grotesk";
+    font-size:30px;
+}
+
+.modal-box p{
+    color:var(--muted);
+    margin-top:8px;
+    line-height:1.6;
+}
+
+.modal-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:25px;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:900px){
+
+    .nav-center{
+        display:none;
+    }
+
+    .sky-layout,
+    .watch,
+    .explore-grid{
+        grid-template-columns:1fr;
+    }
+
+    .events-grid{
+        grid-template-columns:1fr;
+    }
+
+    .sky-window{
+        min-height:480px;
+    }
+
+    .moon{
+        right:20%;
+        width:110px;
+        height:110px;
+    }
+
+    .planet{
+        left:15%;
+    }
+
+    .landing h1{
+        letter-spacing:-4px;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .app{
+        width:94%;
+    }
+
+    .nav{
+        padding:0 15px;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    .location{
+        padding:8px;
+        font-size:11px;
+    }
+
+    .section-head h2{
+        font-size:30px;
+    }
+
+    .sky-window{
+        min-height:420px;
+    }
+
+    .meta{
+        grid-template-columns:1fr;
+    }
+
+    .countdown{
+        font-size:38px;
+    }
+
+    .watch-main h2{
+        font-size:34px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SPACE BACKGROUND
+===================================================== -->
+
+<div class="space">
+
+    <div class="nebula one"></div>
+    <div class="nebula two"></div>
+
+    <div class="stars"></div>
+    <div class="stars2"></div>
+
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+
+</div>
+
+
+<!-- =====================================================
+     NAV
+===================================================== -->
+
+<nav class="nav">
+
+    <div class="logo">
+        astro<span>live</span> SKY
+    </div>
+
+    <div class="nav-center">
+
+        <button class="nav-item active"
+        onclick="showScreen('tonight',this)">
+            Tonight
+        </button>
+
+        <button class="nav-item"
+        onclick="showScreen('events',this)">
+            Events
+        </button>
+
+        <button class="nav-item"
+        onclick="showScreen('watch',this)">
+            SkyWatch
+        </button>
+
+        <button class="nav-item"
+        onclick="showScreen('explore',this)">
+            Explore
+        </button>
+
+    </div>
+
+    <button class="location"
+    onclick="openLocation()">
+        📍 Chennai
+    </button>
+
+</nav>
+
+
+<div class="app">
+
+
+<!-- =====================================================
+     LANDING
+===================================================== -->
+
+<section id="landing" class="screen active">
+
+<div class="landing">
+
+    <div class="earth-glow"></div>
+
+    <div class="landing-content">
+
+        <div class="eyebrow">
+            ✦ ASTROLIVE SKY · AUGUST 2026
+        </div>
+
+        <h1>
+            LOOK<br>
+            <span class="gradient">UP.</span>
+        </h1>
+
+        <p>
+            The universe is always doing something.
+            Discover what's happening above you tonight,
+            explore the sky and experience celestial events
+            with your people.
+        </p>
+
+        <button class="enter"
+        onclick="enterSky()">
+            Enter tonight's sky →
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     TONIGHT
+===================================================== -->
+
+<section id="tonight" class="screen">
+
+<div class="section-head">
+
+    <h2>Tonight's Sky 🌌</h2>
+
+    <p>
+        Thursday · 20 August 2026 · Chennai
+    </p>
+
+</div>
+
+
+<div class="sky-layout">
+
+
+<!-- SKY WINDOW -->
+
+<div class="sky-window"
+id="skyWindow">
+
+    <div class="sky-title">
+
+        <span>LIVE SKY VIEW</span>
+
+        <h3>
+            Look west after sunset
+        </h3>
+
+    </div>
+
+
+    <div class="sky-scene"
+    id="skyScene">
+
+        <div class="scene-star"
+        style="left:10%;top:20%"></div>
+
+        <div class="scene-star"
+        style="left:18%;top:42%"></div>
+
+        <div class="scene-star"
+        style="left:36%;top:15%"></div>
+
+        <div class="scene-star"
+        style="left:48%;top:30%"></div>
+
+        <div class="scene-star"
+        style="left:67%;top:15%"></div>
+
+        <div class="scene-star"
+        style="left:80%;top:32%"></div>
+
+        <div class="scene-star"
+        style="left:90%;top:17%"></div>
+
+        <div class="scene-star"
+        style="left:74%;top:55%"></div>
+
+        <div class="scene-star"
+        style="left:55%;top:62%"></div>
+
+
+        <div class="planet"
+        onclick="openEvent('Saturn')"
+        title="Tap to explore">
+            <div class="planet-ring"></div>
+        </div>
+
+
+        <div class="venus"
+        onclick="openEvent('Venus')"
+        title="Venus"></div>
+
+
+        <div class="moon"
+        onclick="openEvent('Moon')"
+        title="Waxing Moon"></div>
+
+
+        <div class="horizon"></div>
+
+    </div>
+
+</div>
+
+
+<!-- EVENT -->
+
+<div class="event-panel">
+
+    <div class="glass event-highlight">
+
+        <div class="event-type">
+            TONIGHT'S HIGHLIGHT
+        </div>
+
+        <h3>
+            🌙 Moon meets Scorpius
+        </h3>
+
+        <p>
+            The waxing Moon moves through Scorpius
+            tonight, with Antares nearby. Look toward
+            the western/southwestern evening sky after
+            sunset for the changing lunar landscape.
+        </p>
+
+        <div class="meta">
+
+            <div>
+                <small>Moon</small>
+                <strong>Waxing</strong>
+            </div>
+
+            <div>
+                <small>Phase</small>
+                <strong>First Quarter</strong>
+            </div>
+
+            <div>
+                <small>Best time</small>
+                <strong>After sunset</strong>
+            </div>
+
+            <div>
+                <small>Difficulty</small>
+                <strong>Easy 👁</strong>
+            </div>
+
+        </div>
+
+        <button class="action primary"
+        style="margin-top:20px;"
+        onclick="openEvent('Moon')">
+            Explore this event →
+        </button>
+
+        <button class="action"
+        style="margin-top:10px;"
+        onclick="setReminder()">
+            🔔 Set reminder
+        </button>
+
+    </div>
+
+
+    <div class="glass">
+
+        <div class="event-type">
+            ALSO VISIBLE
+        </div>
+
+        <h3 style="margin:12px 0;">
+            ♀ Venus
+        </h3>
+
+        <p style="color:var(--muted);font-size:13px;">
+            Bright Venus is a standout evening object
+            this week, low in the western sky after sunset.
+        </p>
+
+        <button class="action"
+        style="margin-top:15px;"
+        onclick="openEvent('Venus')">
+            Find Venus →
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- QUICK EVENTS -->
+
+<div class="events-grid">
+
+    <div class="glass event-card"
+    onclick="openEvent('Perseids')">
+
+        <div class="event-icon">☄️</div>
+
+        <h3>Perseid Meteors</h3>
+
+        <p>
+            The shower remains active after its
+            August peak.
+        </p>
+
+        <span class="date-pill">
+            ACTIVE · THROUGH AUG 24
+        </span>
+
+    </div>
+
+
+    <div class="glass event-card"
+    onclick="openEvent('Moon')">
+
+        <div class="event-icon">🌙</div>
+
+        <h3>Waxing Moon</h3>
+
+        <p>
+            The Moon reaches first-quarter phase
+            around August 20.
+        </p>
+
+        <span class="date-pill">
+            TONIGHT
+        </span>
+
+    </div>
+
+
+    <div class="glass event-card"
+    onclick="openEvent('Eclipse')">
+
+        <div class="event-icon">🌑</div>
+
+        <h3>Coming Soon</h3>
+
+        <p>
+            A partial lunar eclipse arrives
+            on August 27–28.
+        </p>
+
+        <span class="date-pill">
+            AUG 27–28
+        </span>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     EVENTS
+===================================================== -->
+
+<section id="events" class="screen">
+
+<div class="section-head">
+
+    <h2>Cosmic Calendar ✨</h2>
+
+    <p>
+        Never miss something worth looking up for.
+    </p>
+
+</div>
+
+
+<div class="events-grid">
+
+    <div class="glass event-card"
+    onclick="openEvent('Moon')">
+
+        <div class="event-icon">🌙</div>
+
+        <h3>First Quarter Moon</h3>
+
+        <p>
+            Half of the Moon's visible face is
+            illuminated.
+        </p>
+
+        <span class="date-pill">
+            AUG 20
+        </span>
+
+    </div>
+
+
+    <div class="glass event-card"
+    onclick="openEvent('Perseids')">
+
+        <div class="event-icon">☄️</div>
+
+        <h3>Perseid Meteor Shower</h3>
+
+        <p>
+            One of the year's major meteor showers.
+            Peak was August 12–13.
+        </p>
+
+        <span class="date-pill">
+            ACTIVE
+        </span>
+
+    </div>
+
+
+    <div class="glass event-card"
+    onclick="openEvent('Venus')">
+
+        <div class="event-icon">♀️</div>
+
+        <h3>Venus Evening Watch</h3>
+
+        <p>
+            Brilliant Venus remains an excellent
+            evening target.
+        </p>
+
+        <span class="date-pill">
+            AUG 20
+        </span>
+
+    </div>
+
+
+    <div class="glass event-card"
+    onclick="openEvent('Eclipse')">
+
+        <div class="event-icon">🌘</div>
+
+        <h3>Partial Lunar Eclipse</h3>
+
+        <p>
+            Earth's shadow will cross the Full Moon
+            later this month.
+        </p>
+
+        <span class="date-pill">
+            AUG 27–28
+        </span>
+
+    </div>
+
+
+    <div class="glass event-card">
+
+        <div class="event-icon">🛰️</div>
+
+        <h3>Satellite Watch</h3>
+
+        <p>
+            Track visible satellite opportunities
+            based on your location.
+        </p>
+
+        <span class="date-pill">
+            LOCATION BASED
+        </span>
+
+    </div>
+
+
+    <div class="glass event-card">
+
+        <div class="event-icon">🔭</div>
+
+        <h3>Deep Sky Tonight</h3>
+
+        <p>
+            Explore star clusters, nebulae and
+            galaxies with a telescope.
+        </p>
+
+        <span class="date-pill">
+            EXPLORE
+        </span>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     SKYWATCH
+===================================================== -->
+
+<section id="watch" class="screen">
+
+<div class="section-head">
+
+    <h2>SkyWatch 👥</h2>
+
+    <p>
+        Experience tonight's sky with your people.
+    </p>
+
+</div>
+
+
+<div class="watch">
+
+<div class="glass watch-main">
+
+    <div class="live">
+
+        <div class="live-dot"></div>
+
+        LIVE SKYWATCH
+
+    </div>
+
+    <h2>
+        Moon & Scorpius
+    </h2>
+
+    <p style="color:var(--muted);">
+        Your next shared skywatch starts in
+    </p>
+
+    <div class="countdown"
+    id="countdown">
+        02:41:32
+    </div>
+
+    <div class="avatars">
+
+        <div class="watch-avatar">S</div>
+        <div class="watch-avatar">A</div>
+        <div class="watch-avatar">R</div>
+        <div class="watch-avatar">K</div>
+        <div class="watch-avatar">+12</div>
+
+    </div>
+
+    <button class="enter"
+    onclick="joinWatch()">
+        Join SkyWatch ✦
+    </button>
+
+</div>
+
+
+<div class="glass chat">
+
+    <div class="event-type">
+        LIVE CHAT
+    </div>
+
+    <div class="chat-message">
+
+        <span>Aanya · 2m</span>
+
+        Can everyone see the Moon?
+
+    </div>
+
+    <div class="chat-message">
+
+        <span>Riya · 1m</span>
+
+        Yes!! It's so bright tonight 😭
+
+    </div>
+
+    <div class="chat-message">
+
+        <span>Karan · just now</span>
+
+        Looking for Antares now 👀
+
+    </div>
+
+    <button class="action primary"
+    onclick="joinWatch()">
+        Join the conversation →
+    </button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     EXPLORE
+===================================================== -->
+
+<section id="explore" class="screen">
+
+<div class="section-head">
+
+    <h2>Cosmic Explorer 🔭</h2>
+
+    <p>
+        Move through the sky and discover something new.
+    </p>
+
+</div>
+
+
+<div class="explore-grid">
+
+<div class="glass constellation">
+
+    <svg viewBox="0 0 800 550">
+
+        <line
+        x1="170" y1="160"
+        x2="300" y2="110"/>
+
+        <line
+        x1="300" y1="110"
+        x2="410" y2="210"/>
+
+        <line
+        x1="410" y1="210"
+        x2="540" y2="160"/>
+
+        <line
+        x1="540" y1="160"
+        x2="640" y2="300"/>
+
+        <line
+        x1="300" y1="110"
+        x2="250" y2="280"/>
+
+        <line
+        x1="250" y1="280"
+        x2="410" y2="210"/>
+
+        <g stroke="rgba(155,124,255,.35)"
+        stroke-width="1.5"
+        fill="none">
+        </g>
+
+    </svg>
+
+
+    <div class="constellation-dot"
+    style="left:20%;top:27%;"
+    onclick="showConstellation('Scorpius')">
+    </div>
+
+    <div class="constellation-dot"
+    style="left:37%;top:19%;"
+    onclick="showConstellation('Scorpius')">
+    </div>
+
+    <div class="constellation-dot"
+    style="left:51%;top:38%;"
+    onclick="showConstellation('Scorpius')">
+    </div>
+
+    <div class="constellation-dot"
+    style="left:67%;top:29%;"
+    onclick="showConstellation('Scorpius')">
+    </div>
+
+    <div class="constellation-dot"
+    style="left:80%;top:54%;"
+    onclick="showConstellation('Scorpius')">
+    </div>
+
+    <div class="constellation-dot"
+    style="left:31%;top:51%;"
+    onclick="showConstellation('Scorpius')">
+    </div>
+
+
+    <div style="
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    color:#aaa2bd;
+    font-size:12px;">
+        SCORPIUS · CLICK A STAR
+    </div>
+
+</div>
+
+
+<div class="glass info-box">
+
+    <div class="event-type">
+        EXPLORE
+    </div>
+
+    <h3 id="exploreTitle">
+        Tap a star
+    </h3>
+
+    <p id="exploreText">
+        Select one of the glowing stars to discover
+        what you're looking at.
+    </p>
+
+    <button class="action primary"
+    style="margin-top:25px;"
+    onclick="openEvent('Moon')">
+        Explore tonight's highlights →
+    </button>
+
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+
+
+<!-- =====================================================
+     EVENT MODAL
+===================================================== -->
+
+<div class="modal"
+id="eventModal">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeModal('eventModal')">
+    ×
+</button>
+
+<div class="event-type"
+id="modalType">
+    CELESTIAL EVENT
+</div>
+
+<h2 id="modalTitle">
+    Moon
+</h2>
+
+<p id="modalText">
+    Event information.
+</p>
+
+<div class="meta"
+style="margin-top:22px;">
+
+<div>
+    <small>When</small>
+    <strong id="modalWhen">Tonight</strong>
+</div>
+
+<div>
+    <small>Where</small>
+    <strong id="modalWhere">Look up</strong>
+</div>
+
+</div>
+
+<div class="modal-actions">
+
+<button class="action primary"
+onclick="shareEvent()">
+    📸 Share
+</button>
+
+<button class="action"
+onclick="setReminder()">
+    🔔 Reminder
+</button>
+
+<button class="action"
+onclick="joinWatch()">
+    👥 SkyWatch
+</button>
+
+<button class="action"
+onclick="closeModal('eventModal')">
+    Continue exploring
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     LOCATION MODAL
+===================================================== -->
+
+<div class="modal"
+id="locationModal">
+
+<div class="modal-box">
+
+<button class="close"
+onclick="closeModal('locationModal')">
+    ×
+</button>
+
+<h2>Your sky, your location 📍</h2>
+
+<p>
+    Choose a city to personalize your skywatching
+    experience.
+</p>
+
+<div class="modal-actions">
+
+<button class="action primary"
+onclick="changeLocation('Chennai')">
+    Chennai
+</button>
+
+<button class="action"
+onclick="changeLocation('Bengaluru')">
+    Bengaluru
+</button>
+
+<button class="action"
+onclick="changeLocation('Mumbai')">
+    Mumbai
+</button>
+
+<button class="action"
+onclick="changeLocation('Delhi')">
+    Delhi
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     SHARE MODAL
+===================================================== -->
+
+<div class="modal"
+id="shareModal">
+
+<div class="modal-box"
+style="text-align:center;">
+
+<button class="close"
+onclick="closeModal('shareModal')">
+    ×
+</button>
+
+<div style="
+padding:35px 20px;
+border-radius:22px;
+background:
+radial-gradient(
+circle at 50% 0%,
+rgba(155,124,255,.22),
+transparent 55%
+),
+#080713;
+border:1px solid var(--border);
+">
+
+<div style="font-size:45px;">
+🌌
+</div>
+
+<div style="
+font-size:11px;
+letter-spacing:3px;
+color:#b8aaff;
+margin:15px;">
+I'M WATCHING THE SKY
+</div>
+
+<h2>
+Moon & Scorpius
+</h2>
+
+<p>
+Tonight · After sunset<br>
+Chennai
+</p>
+
+<div style="
+margin-top:20px;
+color:#777386;
+font-size:11px;">
+ASTROLIVE SKY
+</div>
+
+</div>
+
+<div class="modal-actions">
+
+<button class="action primary"
+onclick="shareAction('Instagram')">
+    📸 Instagram
+</button>
+
+<button class="action"
+onclick="shareAction('WhatsApp')">
+    💬 WhatsApp
+</button>
+
+<button class="action"
+onclick="copyShare()">
+    🔗 Copy link
+</button>
+
+<button class="action"
+onclick="closeModal('shareModal')">
+    Done
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   SCREEN NAVIGATION
+===================================================== */
+
+function showScreen(id, button){
+
+    document.querySelectorAll('.screen')
+    .forEach(screen=>{
+        screen.classList.remove('active');
+    });
+
+    document.getElementById(id)
+    .classList.add('active');
+
+    document.querySelectorAll('.nav-item')
+    .forEach(item=>{
+        item.classList.remove('active');
+    });
+
+    if(button){
+        button.classList.add('active');
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:'smooth'
+    });
+}
+
+
+function enterSky(){
+
+    showScreen('tonight');
+
+    document.querySelectorAll('.nav-item')
+    .forEach(item=>item.classList.remove('active'));
+
+    document.querySelector('.nav-item')
+    .classList.add('active');
+
+}
+
+
+/* =====================================================
+   MOUSE PARALLAX
+===================================================== */
+
+const skyWindow =
+document.getElementById('skyWindow');
+
+const skyScene =
+document.getElementById('skyScene');
+
+if(skyWindow){
+
+    skyWindow.addEventListener(
+        'mousemove',
+        function(e){
+
+            const rect =
+            skyWindow.getBoundingClientRect();
+
+            const x =
+            (e.clientX - rect.left) /
+            rect.width - .5;
+
+            const y =
+            (e.clientY - rect.top) /
+            rect.height - .5;
+
+            skyScene.style.transform =
+            `translate(${x*18}px,${y*18}px)`;
+
+        }
+    );
+
+    skyWindow.addEventListener(
+        'mouseleave',
+        function(){
+
+            skyScene.style.transform =
+            'translate(0,0)';
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   EVENTS
+===================================================== */
+
+const eventData = {
+
+    Moon:{
+        type:"MOON EVENT",
+        title:"Waxing Moon · First Quarter",
+        text:
+        "Around August 20, the Moon reaches first-quarter phase. Tonight it is a beautiful target for naked-eye observation and binocular viewing. The Moon is moving through the Scorpius region of the evening sky.",
+        when:"August 20 · Evening",
+        where:"Western / southwestern sky"
+    },
+
+    Venus:{
+        type:"PLANET",
+        title:"Venus · Evening Star",
+        text:
+        "Venus is a brilliant evening object during this period and is visible low in the western sky after sunset. Its brightness makes it one of the easiest planets to spot without equipment.",
+        when:"After sunset",
+        where:"Western sky"
+    },
+
+    Perseids:{
+        type:"METEOR SHOWER",
+        title:"Perseid Meteor Shower",
+        text:
+        "The Perseid meteor shower remains active after its August 12–13 peak. Activity can continue into late August, although rates decline after the peak.",
+        when:"Active through late August",
+        where:"Dark sky · Best after midnight"
+    },
+
+    Eclipse:{
+        type:"UPCOMING EVENT",
+        title:"Partial Lunar Eclipse",
+        text:
+        "A partial lunar eclipse is coming on August 27–28. The Moon will pass through Earth's shadow, producing a dramatic darkening across part of its surface.",
+        when:"August 27–28",
+        where:"Visibility depends on location"
+    },
+
+    Saturn:{
+        type:"PLANET",
+        title:"Saturn",
+        text:
+        "Saturn is a rewarding telescope target. With sufficient magnification, its rings become one of the most recognizable sights in the night sky.",
+        when:"Night sky",
+        where:"Location dependent"
+    }
+
+};
+
+
+function openEvent(name){
+
+    const event =
+    eventData[name] ||
+    eventData.Moon;
+
+    document.getElementById('modalType')
+    .innerText=event.type;
+
+    document.getElementById('modalTitle')
+    .innerText=event.title;
+
+    document.getElementById('modalText')
+    .innerText=event.text;
+
+    document.getElementById('modalWhen')
+    .innerText=event.when;
+
+    document.getElementById('modalWhere')
+    .innerText=event.where;
+
+    document
+    .getElementById('eventModal')
+    .classList.add('show');
+
+}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+function closeModal(id){
+
+    document
+    .getElementById(id)
+    .classList.remove('show');
+
+}
+
+
+function openLocation(){
+
+    document
+    .getElementById('locationModal')
+    .classList.add('show');
+
+}
+
+
+function changeLocation(city){
+
+    document.querySelector('.location')
+    .innerText='📍 '+city;
+
+    closeModal('locationModal');
+
+    alert(
+        '✨ Sky view updated for '+city+'.'
+    );
+
+}
+
+
+/* =====================================================
+   REMINDER
+===================================================== */
+
+function setReminder(){
+
+    alert(
+        '🔔 Reminder set!\n\n' +
+        'AstroLive SKY will remind you when it is time to look up.'
+    );
+
+}
+
+
+/* =====================================================
+   SKYWATCH
+===================================================== */
+
+function joinWatch(){
+
+    closeModal('eventModal');
+
+    showScreen('watch');
+
+    document.querySelectorAll('.nav-item')
+    .forEach(item=>item.classList.remove('active'));
+
+    document.querySelectorAll('.nav-item')[2]
+    .classList.add('active');
+
+    setTimeout(()=>{
+
+        alert(
+            '🌌 Welcome to SkyWatch!\n\n' +
+            'You are now watching the sky with the community.'
+        );
+
+    },300);
+
+}
+
+
+/* =====================================================
+   SHARE
+===================================================== */
+
+function shareEvent(){
+
+    closeModal('eventModal');
+
+    document
+    .getElementById('shareModal')
+    .classList.add('show');
+
+}
+
+
+function shareAction(platform){
+
+    alert(
+        '✨ Demo share created for '+platform+'.\n\n' +
+        'Your SkyWatch card is ready to share!'
+    );
+
+    closeModal('shareModal');
+
+}
+
+
+function copyShare(){
+
+    navigator.clipboard.writeText(
+        '🌌 I am watching the Moon & Scorpius tonight with AstroLive SKY.'
+    );
+
+    alert('🔗 SkyWatch link copied!');
+
+}
+
+
+/* =====================================================
+   CONSTELLATION
+===================================================== */
+
+function showConstellation(name){
+
+    document.getElementById('exploreTitle')
+    .innerText=name;
+
+    document.getElementById('exploreText')
+    .innerText=
+    'You are exploring '+name+
+    '. Tap different stars to discover bright stars, planets and deep-sky objects in this region.';
+
+}
+
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+let totalSeconds=2*60*60+41*60+32;
+
+function updateCountdown(){
+
+    if(totalSeconds<=0){
+        totalSeconds=2*60*60+41*60+32;
+    }
+
+    totalSeconds--;
+
+    const h =
+    Math.floor(totalSeconds/3600);
+
+    const m =
+    Math.floor((totalSeconds%3600)/60);
+
+    const s =
+    totalSeconds%60;
+
+    document.getElementById('countdown')
+    .innerText=
+    String(h).padStart(2,'0')+':' +
+    String(m).padStart(2,'0')+':' +
+    String(s).padStart(2,'0');
+
+}
+
+setInterval(updateCountdown,1000);
+
+
+/* =====================================================
+   RANDOM STAR GENERATION
+===================================================== */
+
+const scene =
+document.querySelector('.sky-scene');
+
+for(let i=0;i<25;i++){
+
+    const star =
+    document.createElement('div');
+
+    star.className='scene-star';
+
+    star.style.left=
+    Math.random()*95+'%';
+
+    star.style.top=
+    Math.random()*65+'%';
+
+    star.style.animationDelay=
+    Math.random()*3+'s';
+
+    scene.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
